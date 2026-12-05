@@ -23,10 +23,11 @@ class ClientTest < Minitest::Test
 
   def test_official_wire_shape_and_request
     result = call_with(JSON.generate("answers" => { "decision" => answer })) do |uri, request|
-      assert_equal "https://api.typesafe.ai/v1/systemone", uri.to_s
+      assert_equal "https://openrouter.ai/api/alpha/decisions", uri.to_s
       assert_equal "POST", request.method
       assert_equal "Bearer unit-test-placeholder", request["Authorization"]
       body = JSON.parse(request.body)
+      assert_equal "perplexity/pplx-decider-v1.3:free", body.fetch("model")
       assert_equal OPTIONS, body.fetch("questions").fetch("decision").fetch("criteria")
       assert_equal "choice", body.dig("questions", "decision", "type")
       assert_equal "Yavaş API", body.fetch("state")
@@ -72,5 +73,15 @@ class ClientTest < Minitest::Test
 
   def test_empty_key_fails_before_network
     assert_raises(Yenilik::Error) { Yenilik::Client.new(api_key: " ") }
+  end
+
+  def test_paid_models_cannot_be_selected
+    assert_raises(Yenilik::Error) { Yenilik::Client.new(api_key: "test", model: "typesafe/jev-1.14") }
+  end
+
+  def test_refusal_does_not_become_a_decision
+    assert_raises(Yenilik::Error) do
+      call_with(JSON.generate("answers" => { "decision" => { "type" => "refusal" } }))
+    end
   end
 end

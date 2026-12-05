@@ -13,14 +13,14 @@ karar zinciri, takip notları ve açık iş **Miras Raporu** olarak gösterilir.
 
 Örneğin asenkron kuyruk, sonraki vakada yinelenen iş sorununu; küçük PR'lar ise
 parçalar arası bağlam kaybını doğurur. 11 çözümün her birinin ayrı bir devam olayı var.
-Bu olaylar önceden yazılmış eğitim kurgusudur; Jev'in tahmini, ölçülmüş bir üretim
+Bu olaylar önceden yazılmış eğitim kurgusudur; Karar modelinin tahmini, ölçülmüş bir üretim
 sonucu veya çözümün her zaman başarısız olacağı iddiası değildir.
 
-Her vakada kullanıcı ve gerçek Jev aynı problem, çelişki ve çözüm seçeneklerini
-değerlendirir. Jev'in kararı karneye kadar gizlenir. Hikâye sonraki vakayı oyuncunun
-çözümüne göre belirler; Jev ile uyuşma cezası bundan ayrı hesaplanır.
+Her vakada kullanıcı ve gerçek karar modeli aynı problem, çelişki ve çözüm seçeneklerini
+değerlendirir. Karar modelinin kararı karneye kadar gizlenir. Hikâye sonraki vakayı oyuncunun
+çözümüne göre belirler; Karar modeliyle uyuşma cezası bundan ayrı hesaplanır.
 
-Durum: **CLI, Jev istemcisi, çelişki matrisi ve puanlama uygulandı; ağsız testler geçiyor.**
+Durum: **CLI, Decision API istemcisi, çelişki matrisi ve puanlama uygulandı; ağsız testler geçiyor.**
 Canlı API doğrulaması ve teslim kontrolleri bitmedi; henüz teslim edilebilir ödev değildir.
 
 ## Ortam
@@ -30,15 +30,23 @@ Ruby 3.4; net/http, uri, json ve minitest. Ek gem gerekmiyor.
 ruby script/check_environment.rb
 ```
 
-API için planlanan sağlayıcı doğrudan TypeSafe Jev'dir. Resmî başlangıç belgesi:
-https://docs.typesafe.ai/introduction/quickstart
-Konsol: https://console.typesafe.ai/
-Belgelenen uç nokta: POST https://api.typesafe.ai/v1/systemone
-Choice soruları önceden tanımlı seçenekler için olasılık döndürür.
+API sağlayıcısı **OpenRouter**, model **Perplexity Decider V1.3 (free)**.
+Ücretli modele otomatik geçiş yoktur; model kimliği kodda sabittir.
+API anahtarı yalnızca `ENV.fetch("OPENROUTER_API_KEY")` üzerinden okunur.
+`.env.example` şablondur; .env otomatik yüklenmez.
 
-Gerçek anahtar ortam değişkeni TYPESAFE_API_KEY üzerinden okunur.
-.env.example yalnızca şablondur; .env dosyası otomatik yüklenmez.
-Anahtar henüz alınmadı veya doğrulanmadı; canlı çağrı yapılmadı.
+- Hesap: https://openrouter.ai/
+- Anahtar oluşturma: https://openrouter.ai/settings/keys
+- Model: https://openrouter.ai/perplexity/pplx-decider-v1.3:free
+- Gerçek Decisions API: https://openrouter.ai/docs/guides/features/decisions
+- Uç nokta: POST https://openrouter.ai/api/alpha/decisions
+- Kota: https://openrouter.ai/docs/api-reference/limits
+
+5 Aralık 2026 kontrolünde modelin giriş/çıkış fiyatı sıfırdır. Belgelenen düşük
+katman kotası dakikada 20, günde toplam 50 ücretsiz istektir. Üç vakalık bölüm
+9 karar isteği kullanır; kota diğer ücretsiz kullanımla ortaktır. Bakiye yüklemek
+zorunlu değildir. Kota veya erişim hatasında program durur; ücretli model denemez.
+Canlı bağlantı kullanıcı anahtarıyla henüz doğrulanmadı.
 
 ## Çalıştırma ve test
 
@@ -57,9 +65,9 @@ ruby test/preview.rb
 Bu komut girdileri önceden belirlenmiş üç vakalık bir entegrasyon test sahnesidir;
 normal oyun değildir ve ödevin gerçek API koşulunun yerine geçmez. Olasılıklar ve
 125 ms süreleri test verisidir. Üretilmiş tam çıktı [ornek-terminal.txt](ornek-terminal.txt)
-dosyasında bulunur. Normal oyun `ruby yenilik.rb` ile gerçek API kullanır.
+dosyasında bulunur. Normal oyun `ruby yenilik.rb` ile ücretsiz OpenRouter Decision API kullanır.
 
-Hesap açıldıktan ve API kullanım bakiyesi kontrol edildikten sonra Windows'ta:
+OpenRouter hesabı ve ücretsiz API anahtarı oluşturulduktan sonra Windows'ta:
 
 ```powershell
 powershell -File script/start.ps1 -CheckApi
@@ -69,7 +77,7 @@ powershell -File script/start.ps1
 Betik anahtarı gizli girişle sorar, yalnızca süreç ortamına atar ve bitince önceki
 ortam değerini geri yükler. Anahtarı dosyaya yazmaz. İlk komut gerçek bir API isteği
 yapar; oyun ise her tamamlanan vakada üç, üç vakalık bölümde en fazla dokuz istek
-yapar. API kullanımı ücretli olabilir. Seçimden vazgeçildiğinde başlamış bir istek de
+yapar. Yalnızca ücretsiz model kullanılır; ücretsiz kota dolarsa istek durur. Seçimden vazgeçildiğinde başlamış bir istek de
 sağlayıcı tarafından işlenmiş olabilir.
 Sistem betik çalıştırmayı engellerse yürütme politikasını otomatik değiştirmeyin.
 Ortam değişkeni zaten tanımlıysa doğrudan şu komutlar kullanılabilir:
@@ -86,10 +94,10 @@ Vaka sonunda devam için `e`, ardından sonuç olayını niyet olarak kullanmak 
 Enter seçilebilir; istenirse yeni niyet yazılabilir. Üç vaka sonunda bölüm kapanır.
 TTY terminalde renkli karne açılır; `NO_COLOR` ile kapanır.
 
-API yanıt şeması resmî Choice belgesine göre uygulanmıştır:
-https://docs.typesafe.ai/primitives/choice
+API yanıt şeması OpenRouter Decisions belgesine göre uygulanmıştır:
+https://openrouter.ai/docs/guides/features/decisions
 Testler sahte HTTP taşıyıcısı ve sahte karar istemcisi kullanır; gerçek ağa çıkmaz.
-Test verilerindeki anahtarlar yer tutucudur. Testte alınan süreler gerçek Jev
+Test verilerindeki anahtarlar yer tutucudur. Testte alınan süreler gerçek karar modeli
 performansı olarak sunulmaz. Normal uygulamada sahte/rastgele model modu yoktur.
 
 ## Fortune 500 + Jev araştırması
@@ -130,15 +138,15 @@ Bu, model değişimi için yardımcı kanıttır; Workday'in seçim gerekçesini
 https://typesafe.ai/blog/jack-jill-jev-case-study
 
 ## Erişim ve maliyet
-TypeSafe'ın güncel yardım sayfası ücretsiz deneme kredisi sunulmadığını belirtiyor.
-Bu nedenle hesap/bakiye gereksinimi canlı entegrasyondan önce kontrol edilmeli.
-https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost
-https://typesafe.ai/pricing
-Ücretli işlem veya hesap kurulumu yapılmadı. Ücretsiz bir alternatif seçilirse
-gerçek Decision API ve seçenek olasılıkları ayrıca doğrulanacak.
+Uygulama ücretsiz OpenRouter modeline geçirilmiştir. TypeSafe'ın doğrudan hizmeti
+ücretli olduğundan artık TypeSafe hesabı veya bakiyesi gerekmiyor. Fortune 500 +
+Jev araştırması ödevin ayrı bir şartıdır; uygulamada başka Decision API kullanımı
+ödev tarafından kabul edilir. Araştırma bu nedenle korunmuştur.
+Ücretli model veya ücretli fallback bu uygulamada seçilemez. Sağlayıcının gelecekteki
+ücretsiz erişim koşulları garanti edilemez; değişirse ödeme yapmadan önce kontrol edilir.
 
 ## Sıradaki adımlar
-1. TypeSafe hesabı, API anahtarı ve bakiye erişimi kullanıcı tarafından hazırlanır.
+1. OpenRouter anahtarı yalnızca yerel gizli girişte tanımlanır; kart/bakiye gerekmez.
 2. `script/check_api.rb` ile gerçek Choice yanıtı doğrulanır; ardından canlı oyun denenir.
 3. Araştırma, sunumun zaman damgalarıyla birlikte teslim öncesi gözden geçirilir.
 4. Gerçek terminal örneği README'ye eklenir; son kontrollerden sonra public repo teslim edilir.
@@ -171,7 +179,7 @@ Yeniden denenen bir ödeme işi iki kez çalıştı.
 
 MİRAS RAPORU
 Tamamlanan vaka: 3/3
-Jev ile uyuşma cezası: 7/90 | Vaka ortalaması: 2/30
+Karar modeliyle uyuşma cezası: 7/90 | Vaka ortalaması: 2/30
 Miras unvanın: Gelecekteki Kendini Düşünen Geliştirici
 ```
 
@@ -185,7 +193,7 @@ Miras unvanın: Gelecekteki Kendini Düşünen Geliştirici
 - [x] CLAUDE.md, Git'te `120000` modunda AGENTS.md hedefine sembolik bağ olarak kaydedildi. Windows çalışma kopyasında `core.symlinks=false` nedeniyle hedef adını içeren metin olarak görünür; bağlantı destekleyen bir sistemde klonlandığında sembolik bağdır.
 - [x] Araştırmadaki LLM yerine seçim gerekçesi: Workday mühendisi sunumu, birincil kaynak ve zaman damgaları
 - [ ] Gerçek örnek terminal karnesi
-- [ ] Canlı ms ölçümünün gerçek API ile doğrulanması (ölçüm kodu ve ödev metnindeki LLM referans notu hazır)
+- [ ] Canlı Decider ms ölçümünün gerçek API ile doğrulanması (ölçüm kodu ve ödev metnindeki LLM referans notu hazır)
 - [x] other/none, renkli karne, çoklu tur (ağsız CLI testleriyle kontrol edildi)
 - [x] İlk yerel kayıt öncesinde izlenen dosyalarda bilinen anahtar kalıpları tarandı; gerçek anahtar bulunmadı. İlk commit yalnızca bu dosyalardan oluşur. Yayın öncesi yeniden kontrol edilmeli.
 - [x] Public GitHub repo bağlantısı: https://github.com/yagmurtprkl/teknik-borc-mirasi

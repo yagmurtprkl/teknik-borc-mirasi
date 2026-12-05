@@ -7,10 +7,12 @@ require_relative "decision"
 
 module Yenilik
   class Client
-    ENDPOINT = URI("https://api.typesafe.ai/v1/systemone").freeze
+    ENDPOINT = URI("https://openrouter.ai/api/alpha/decisions").freeze
+    MODEL = "perplexity/pplx-decider-v1.3:free"
 
-    def initialize(api_key: ENV.fetch("TYPESAFE_API_KEY"), model: ENV.fetch("TYPESAFE_MODEL", "jev-latest"), transport: nil)
-      raise Error, "TYPESAFE_API_KEY boş olamaz." if api_key.strip.empty?
+    def initialize(api_key: ENV.fetch("OPENROUTER_API_KEY"), model: MODEL, transport: nil)
+      raise Error, "OPENROUTER_API_KEY boş olamaz." if api_key.strip.empty?
+      raise Error, "Yalnızca doğrulanmış ücretsiz karar modeli kullanılabilir." unless model == MODEL
 
       @api_key = api_key
       @model = model
@@ -51,9 +53,9 @@ module Yenilik
     end
 
     def http_error(code)
-      hint = { "401" => "API anahtarını kontrol edin.", "402" => "Hesap bakiyesini kontrol edin.",
+      hint = { "401" => "API anahtarını kontrol edin.", "402" => "Ücretsiz model erişimi reddedildi; bakiye yüklemeyin, erişim koşullarını kontrol edin.",
                "429" => "İstek sınırı aşıldı; daha sonra deneyin." }.fetch(code, "İstek tamamlanamadı.")
-      "Jev HTTP #{code}: #{hint}"
+      "OpenRouter HTTP #{code}: #{hint}"
     end
   end
 end

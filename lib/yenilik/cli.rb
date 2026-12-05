@@ -21,7 +21,7 @@ module Yenilik
       @output.puts "Eski bir projeyi devraldın. Üç vakada, bir sonraki geliştiriciye ne bırakacağını belirle."
       @output.puts "Her vaka: Niyet → Problem → Çelişki → TRIZ çözümü → Karne."
       @output.puts "Hikâyedeki sonuçlar önceden yazılmış kurgu kurallarıdır."
-      @output.puts "Ceza, Jev ile uyuşmayı gösterir; mühendislik doğruluğunu kanıtlamaz."
+      @output.puts "Ceza, Karar modeli ile uyuşmayı gösterir; mühendislik doğruluğunu kanıtlamaz."
       intent = ask_intent
       while intent
         @output.puts color("\nVAKA #{@legacy.entries.size + 1}/#{Legacy::LIMIT} — #{intent}", "36")
@@ -127,7 +127,7 @@ module Yenilik
         end
         @output.puts "#{row.fetch(:title)} | Model: #{leaders.join(' | 2. güçlü: ')}"
         @output.puts "  Sen: #{row.fetch(:options).fetch(row.fetch(:user))}"
-        @output.puts "  Ceza: #{row.fetch(:penalty) || 'puan dışı'} | Jev: #{decision.elapsed_ms.round(1)} ms"
+        @output.puts "  Ceza: #{row.fetch(:penalty) || 'puan dışı'} | Karar modeli: #{decision.elapsed_ms.round(1)} ms"
       end
       total = nil
       if rows.size != 3 || rows.any? { |row| row.fetch(:penalty).nil? }
@@ -155,7 +155,7 @@ module Yenilik
       end
       total = entries.sum { |entry| entry.fetch(:penalty) }
       average = total.fdiv(entries.size).round
-      @output.puts "Jev ile uyuşma cezası: #{total}/#{entries.size * 30} | Vaka ortalaması: #{average}/30"
+      @output.puts "Karar modeli ile uyuşma cezası: #{total}/#{entries.size * 30} | Vaka ortalaması: #{average}/30"
       @output.puts color("Miras unvanın: #{Score.badge(average)}", "32")
       @output.puts "Sonraki geliştiriciye açık iş: #{entries.last.fetch(:next_intent)}"
       @output.puts "Takip notları çözüldü olarak sayılmaz; gerçek sistem performansı simüle edilmedi."

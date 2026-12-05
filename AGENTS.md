@@ -15,13 +15,13 @@ Yalnızca standart kütüphane ve Minitest kullan. Monkey patch ve method_missin
 ## Komutlar
 - Ortam: ruby script/check_environment.rb
 - Test sahnesi: ruby test/preview.rb (ağsız, açıkça etiketlenmiş test verileri).
-- Çalıştırma: ruby yenilik.rb (TYPESAFE_API_KEY gerekli).
+- Çalıştırma: ruby yenilik.rb (OPENROUTER_API_KEY gerekli).
 - Test: ruby script/test.rb
 - Canlı bağlantı kontrolü: ruby script/check_api.rb (gerçek API kullanımı).
 - Windows gizli anahtar girişi: powershell -File script/start.ps1 (-CheckApi bağlantı kontrolü için).
 
 ## API ve veri
-Net::HTTP, URI ve JSON kullan. Anahtar yalnızca ENV.fetch("TYPESAFE_API_KEY") ile okunur.
+Net::HTTP, URI ve JSON kullan. Anahtar yalnızca ENV.fetch("OPENROUTER_API_KEY") ile okunur.
 Anahtarı, Authorization başlığını veya ortam değişkenlerini loglama.
 JSON anahtarları String; uygulama içi Symbol dönüşümleri açıkça yapılmalı.
 fetch/dig/&. kullanımını verinin zorunluluğuna göre seç; zorunlu alanları sessiz nil ile geçiştirme.

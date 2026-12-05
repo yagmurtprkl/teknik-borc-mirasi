@@ -5,7 +5,7 @@ TEKNİK BORÇ MİRASI
 Eski bir projeyi devraldın. Üç vakada, bir sonraki geliştiriciye ne bırakacağını belirle.
 Her vaka: Niyet → Problem → Çelişki → TRIZ çözümü → Karne.
 Hikâyedeki sonuçlar önceden yazılmış kurgu kurallarıdır.
-Ceza, Jev ile uyuşmayı gösterir; mühendislik doğruluğunu kanıtlamaz.
+Ceza, Karar modeli ile uyuşmayı gösterir; mühendislik doğruluğunu kanıtlamaz.
 
 Devraldığın yazılımın problemini anlat (çıkış: q):
 VAKA 1/3 — API yanıtları çok yavaş.
@@ -31,13 +31,13 @@ Seçiminiz (çıkış: q):
 KARNE
 Problem | Model: %80.0 Gecikme: yanıt süresini azaltmak | 2. güçlü: %4.0 Bakım: kod tekrarını ve değişiklik yükünü azaltmak
   Sen: Gecikme: yanıt süresini azaltmak
-  Ceza: 0 | Jev: 125.0 ms
+  Ceza: 0 | Karar modeli: 125.0 ms
 Çelişki | Model: %80.0 Bellek tüketimi artar | 2. güçlü: %10.0 Verinin güncelliği / tutarlılığı azalır
   Sen: Bellek tüketimi artar
-  Ceza: 0 | Jev: 125.0 ms
+  Ceza: 0 | Karar modeli: 125.0 ms
 Çözüm | Model: %80.0 Sınırlı LRU önbellek — TRIZ 3: yerel kalite; yalnızca sıcak veriyi sakla | 2. güçlü: %10.0 Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
   Sen: Asenkron kuyruk — TRIZ 1: bölme; işleri küçük bağımsız parçalara ayır
-  Ceza: 7 | Jev: 125.0 ms
+  Ceza: 7 | Karar modeli: 125.0 ms
 Toplam ceza: 7/30 | Rozet: Teknik Borç İz Sürücüsü
 Süreler HTTP gidiş-dönüş ölçümüdür; kullanıcı bekleme süresi dahil değildir.
 LLM kıyası: ödev metnindeki 5.000–11.000 ms referanstır; bu oturumda LLM ölçülmedi.
@@ -71,13 +71,13 @@ Seçiminiz (çıkış: q):
 KARNE
 Problem | Model: %80.0 Güvenilirlik: hataları ve kesintileri azaltmak | 2. güçlü: %4.0 Gecikme: yanıt süresini azaltmak
   Sen: Güvenilirlik: hataları ve kesintileri azaltmak
-  Ceza: 0 | Jev: 125.0 ms
+  Ceza: 0 | Karar modeli: 125.0 ms
 Çelişki | Model: %80.0 Doğrulama nedeniyle yanıt süresi uzar | 2. güçlü: %10.0 İşletme maliyeti artar
   Sen: Doğrulama nedeniyle yanıt süresi uzar
-  Ceza: 0 | Jev: 125.0 ms
+  Ceza: 0 | Karar modeli: 125.0 ms
 Çözüm | Model: %80.0 Kademeli doğrulama — TRIZ 21: atlama; pahalı kontrolü gerektiğinde çalıştır | 2. güçlü: %10.0 Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
   Sen: Kademeli doğrulama — TRIZ 21: atlama; pahalı kontrolü gerektiğinde çalıştır
-  Ceza: 0 | Jev: 125.0 ms
+  Ceza: 0 | Karar modeli: 125.0 ms
 Toplam ceza: 0/30 | Rozet: Gelecekteki Kendini Düşünen Geliştirici
 Süreler HTTP gidiş-dönüş ölçümüdür; kullanıcı bekleme süresi dahil değildir.
 LLM kıyası: ödev metnindeki 5.000–11.000 ms referanstır; bu oturumda LLM ölçülmedi.
@@ -111,13 +111,13 @@ Seçiminiz (çıkış: q):
 KARNE
 Problem | Model: %80.0 Güvenilirlik: hataları ve kesintileri azaltmak | 2. güçlü: %4.0 Gecikme: yanıt süresini azaltmak
   Sen: Güvenilirlik: hataları ve kesintileri azaltmak
-  Ceza: 0 | Jev: 125.0 ms
+  Ceza: 0 | Karar modeli: 125.0 ms
 Çelişki | Model: %80.0 İşletme maliyeti artar | 2. güçlü: %10.0 Doğrulama nedeniyle yanıt süresi uzar
   Sen: İşletme maliyeti artar
-  Ceza: 0 | Jev: 125.0 ms
+  Ceza: 0 | Karar modeli: 125.0 ms
 Çözüm | Model: %80.0 Kritik bileşene yedeklilik — TRIZ 3: yerel kalite; yedeği riske göre uygula | 2. güçlü: %10.0 Uyarlamalı kaynak yönetimi — TRIZ 15: dinamizm; yüke göre kapasite ayarla
   Sen: Kritik bileşene yedeklilik — TRIZ 3: yerel kalite; yedeği riske göre uygula
-  Ceza: 0 | Jev: 125.0 ms
+  Ceza: 0 | Karar modeli: 125.0 ms
 Toplam ceza: 0/30 | Rozet: Gelecekteki Kendini Düşünen Geliştirici
 Süreler HTTP gidiş-dönüş ölçümüdür; kullanıcı bekleme süresi dahil değildir.
 LLM kıyası: ödev metnindeki 5.000–11.000 ms referanstır; bu oturumda LLM ölçülmedi.
@@ -134,7 +134,7 @@ Tamamlanan vaka: 3/3
    Geride bıraktığın takip notu: Geciken hata tespiti
 3. Güvenilirlik: hataları ve kesintileri azaltmak → Kritik bileşene yedeklilik — TRIZ 3: yerel kalite; yedeği riske göre uygula
    Geride bıraktığın takip notu: Yedekler arası senkronizasyon maliyeti
-Jev ile uyuşma cezası: 7/90 | Vaka ortalaması: 2/30
+Karar modeli ile uyuşma cezası: 7/90 | Vaka ortalaması: 2/30
 Miras unvanın: Gelecekteki Kendini Düşünen Geliştirici
 Sonraki geliştiriciye açık iş: Ana servis toparlandı ama yedekler arası senkronizasyon maliyeti büyüttü. Dayanıklılığı koruyarak kaynak tüketimini azaltmalıyız.
 Takip notları çözüldü olarak sayılmaz; gerçek sistem performansı simüle edilmedi.
