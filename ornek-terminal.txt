@@ -1,0 +1,141 @@
+TEST KAYDI — Gerçek API kullanılmadı. Bütün olasılıklar ve 125 ms süreleri test verisidir.
+Girdiler: API yavaş → 1/1/2 (kuyruk) → e/Enter → 5/1/1 → e/Enter → 5/2/1
+TEKNİK BORÇ MİRASI
+Önceki geliştiricinin notu: “Ufak bir optimizasyon yaptım. Sorun çıkmaması lazım.”
+Eski bir projeyi devraldın. Üç vakada, bir sonraki geliştiriciye ne bırakacağını belirle.
+Her vaka: Niyet → Problem → Çelişki → TRIZ çözümü → Karne.
+Hikâyedeki sonuçlar önceden yazılmış kurgu kurallarıdır.
+Ceza, Jev ile uyuşmayı gösterir; mühendislik doğruluğunu kanıtlamaz.
+
+Devraldığın yazılımın problemini anlat (çıkış: q):
+VAKA 1/3 — API yanıtları çok yavaş.
+
+Problem: Öncelikle hangi mühendislik özelliği iyileştirilmeli?
+  1. Gecikme: yanıt süresini azaltmak
+  2. Kaynak tüketimi: bellek / CPU / maliyeti azaltmak
+  3. Kod inceleme: review darboğazını azaltmak
+  4. Bakım: kod tekrarını ve değişiklik yükünü azaltmak
+  5. Güvenilirlik: hataları ve kesintileri azaltmak
+  6. Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+Seçiminiz (çıkış: q):
+Çelişki: Bu hedef iyileştirilirken en olası hangi olumsuz etki ortaya çıkar?
+  1. Bellek tüketimi artar
+  2. Verinin güncelliği / tutarlılığı azalır
+  3. Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+Seçiminiz (çıkış: q):
+Çözüm: İyileşmeyi korurken bu olumsuz etkiyi en uygun hangi çözüm azaltır?
+  1. Sınırlı LRU önbellek — TRIZ 3: yerel kalite; yalnızca sıcak veriyi sakla
+  2. Asenkron kuyruk — TRIZ 1: bölme; işleri küçük bağımsız parçalara ayır
+  3. Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+Seçiminiz (çıkış: q):
+KARNE
+Problem | Model: %80.0 Gecikme: yanıt süresini azaltmak | 2. güçlü: %4.0 Bakım: kod tekrarını ve değişiklik yükünü azaltmak
+  Sen: Gecikme: yanıt süresini azaltmak
+  Ceza: 0 | Jev: 125.0 ms
+Çelişki | Model: %80.0 Bellek tüketimi artar | 2. güçlü: %10.0 Verinin güncelliği / tutarlılığı azalır
+  Sen: Bellek tüketimi artar
+  Ceza: 0 | Jev: 125.0 ms
+Çözüm | Model: %80.0 Sınırlı LRU önbellek — TRIZ 3: yerel kalite; yalnızca sıcak veriyi sakla | 2. güçlü: %10.0 Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+  Sen: Asenkron kuyruk — TRIZ 1: bölme; işleri küçük bağımsız parçalara ayır
+  Ceza: 7 | Jev: 125.0 ms
+Toplam ceza: 7/30 | Rozet: Teknik Borç İz Sürücüsü
+Süreler HTTP gidiş-dönüş ölçümüdür; kullanıcı bekleme süresi dahil değildir.
+LLM kıyası: ödev metnindeki 5.000–11.000 ms referanstır; bu oturumda LLM ölçülmedi.
+
+ÜÇ GÜN SONRA — sonuç zarfı
+Uzun işler asenkron kuyruğa taşındı.
+Yeniden denenen bir ödeme işi iki kez çalıştı. Kullanıcı aynı sipariş için iki bildirim aldı. Yeniden denemelerde güvenilirliği artırmalıyız.
+
+Mirasınla yüzleşip sonraki vakaya geçmek ister misin? (e/h):
+Yeni niyet (yukarıdaki vaka için Enter, çıkış: q):
+VAKA 2/3 — Yeniden denenen bir ödeme işi iki kez çalıştı. Kullanıcı aynı sipariş için iki bildirim aldı. Yeniden denemelerde güvenilirliği artırmalıyız.
+
+Problem: Öncelikle hangi mühendislik özelliği iyileştirilmeli?
+  1. Gecikme: yanıt süresini azaltmak
+  2. Kaynak tüketimi: bellek / CPU / maliyeti azaltmak
+  3. Kod inceleme: review darboğazını azaltmak
+  4. Bakım: kod tekrarını ve değişiklik yükünü azaltmak
+  5. Güvenilirlik: hataları ve kesintileri azaltmak
+  6. Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+Seçiminiz (çıkış: q):
+Çelişki: Bu hedef iyileştirilirken en olası hangi olumsuz etki ortaya çıkar?
+  1. Doğrulama nedeniyle yanıt süresi uzar
+  2. İşletme maliyeti artar
+  3. Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+Seçiminiz (çıkış: q):
+Çözüm: İyileşmeyi korurken bu olumsuz etkiyi en uygun hangi çözüm azaltır?
+  1. Kademeli doğrulama — TRIZ 21: atlama; pahalı kontrolü gerektiğinde çalıştır
+  2. Asenkron kuyruk — TRIZ 1: bölme; işleri küçük bağımsız parçalara ayır
+  3. Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+Seçiminiz (çıkış: q):
+KARNE
+Problem | Model: %80.0 Güvenilirlik: hataları ve kesintileri azaltmak | 2. güçlü: %4.0 Gecikme: yanıt süresini azaltmak
+  Sen: Güvenilirlik: hataları ve kesintileri azaltmak
+  Ceza: 0 | Jev: 125.0 ms
+Çelişki | Model: %80.0 Doğrulama nedeniyle yanıt süresi uzar | 2. güçlü: %10.0 İşletme maliyeti artar
+  Sen: Doğrulama nedeniyle yanıt süresi uzar
+  Ceza: 0 | Jev: 125.0 ms
+Çözüm | Model: %80.0 Kademeli doğrulama — TRIZ 21: atlama; pahalı kontrolü gerektiğinde çalıştır | 2. güçlü: %10.0 Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+  Sen: Kademeli doğrulama — TRIZ 21: atlama; pahalı kontrolü gerektiğinde çalıştır
+  Ceza: 0 | Jev: 125.0 ms
+Toplam ceza: 0/30 | Rozet: Gelecekteki Kendini Düşünen Geliştirici
+Süreler HTTP gidiş-dönüş ölçümüdür; kullanıcı bekleme süresi dahil değildir.
+LLM kıyası: ödev metnindeki 5.000–11.000 ms referanstır; bu oturumda LLM ölçülmedi.
+
+ÜÇ GÜN SONRA — sonuç zarfı
+Doğrulamalar hızlı ve derin aşamalara ayrıldı.
+Hızlı kontrolden geçen hatalı değişiklik gece bulundu. Yanıt süresini uzatmadan güvenilirliği artırmalıyız.
+
+Mirasınla yüzleşip sonraki vakaya geçmek ister misin? (e/h):
+Yeni niyet (yukarıdaki vaka için Enter, çıkış: q):
+VAKA 3/3 — Hızlı kontrolden geçen hatalı değişiklik gece bulundu. Yanıt süresini uzatmadan güvenilirliği artırmalıyız.
+
+Problem: Öncelikle hangi mühendislik özelliği iyileştirilmeli?
+  1. Gecikme: yanıt süresini azaltmak
+  2. Kaynak tüketimi: bellek / CPU / maliyeti azaltmak
+  3. Kod inceleme: review darboğazını azaltmak
+  4. Bakım: kod tekrarını ve değişiklik yükünü azaltmak
+  5. Güvenilirlik: hataları ve kesintileri azaltmak
+  6. Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+Seçiminiz (çıkış: q):
+Çelişki: Bu hedef iyileştirilirken en olası hangi olumsuz etki ortaya çıkar?
+  1. Doğrulama nedeniyle yanıt süresi uzar
+  2. İşletme maliyeti artar
+  3. Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+Seçiminiz (çıkış: q):
+Çözüm: İyileşmeyi korurken bu olumsuz etkiyi en uygun hangi çözüm azaltır?
+  1. Kritik bileşene yedeklilik — TRIZ 3: yerel kalite; yedeği riske göre uygula
+  2. Uyarlamalı kaynak yönetimi — TRIZ 15: dinamizm; yüke göre kapasite ayarla
+  3. Diğer / hiçbiri: uygun seçenek yok veya bilgi yetersiz
+Seçiminiz (çıkış: q):
+KARNE
+Problem | Model: %80.0 Güvenilirlik: hataları ve kesintileri azaltmak | 2. güçlü: %4.0 Gecikme: yanıt süresini azaltmak
+  Sen: Güvenilirlik: hataları ve kesintileri azaltmak
+  Ceza: 0 | Jev: 125.0 ms
+Çelişki | Model: %80.0 İşletme maliyeti artar | 2. güçlü: %10.0 Doğrulama nedeniyle yanıt süresi uzar
+  Sen: İşletme maliyeti artar
+  Ceza: 0 | Jev: 125.0 ms
+Çözüm | Model: %80.0 Kritik bileşene yedeklilik — TRIZ 3: yerel kalite; yedeği riske göre uygula | 2. güçlü: %10.0 Uyarlamalı kaynak yönetimi — TRIZ 15: dinamizm; yüke göre kapasite ayarla
+  Sen: Kritik bileşene yedeklilik — TRIZ 3: yerel kalite; yedeği riske göre uygula
+  Ceza: 0 | Jev: 125.0 ms
+Toplam ceza: 0/30 | Rozet: Gelecekteki Kendini Düşünen Geliştirici
+Süreler HTTP gidiş-dönüş ölçümüdür; kullanıcı bekleme süresi dahil değildir.
+LLM kıyası: ödev metnindeki 5.000–11.000 ms referanstır; bu oturumda LLM ölçülmedi.
+
+ÜÇ GÜN SONRA — sonuç zarfı
+Kritik bileşenler için seçici yedeklilik kuruldu.
+Ana servis toparlandı ama yedekler arası senkronizasyon maliyeti büyüttü. Dayanıklılığı koruyarak kaynak tüketimini azaltmalıyız.
+
+MİRAS RAPORU
+Tamamlanan vaka: 3/3
+1. Gecikme: yanıt süresini azaltmak → Asenkron kuyruk — TRIZ 1: bölme; işleri küçük bağımsız parçalara ayır
+   Geride bıraktığın takip notu: Yinelenen işler ve kuyruk takibi
+2. Güvenilirlik: hataları ve kesintileri azaltmak → Kademeli doğrulama — TRIZ 21: atlama; pahalı kontrolü gerektiğinde çalıştır
+   Geride bıraktığın takip notu: Geciken hata tespiti
+3. Güvenilirlik: hataları ve kesintileri azaltmak → Kritik bileşene yedeklilik — TRIZ 3: yerel kalite; yedeği riske göre uygula
+   Geride bıraktığın takip notu: Yedekler arası senkronizasyon maliyeti
+Jev ile uyuşma cezası: 7/90 | Vaka ortalaması: 2/30
+Miras unvanın: Gelecekteki Kendini Düşünen Geliştirici
+Sonraki geliştiriciye açık iş: Ana servis toparlandı ama yedekler arası senkronizasyon maliyeti büyüttü. Dayanıklılığı koruyarak kaynak tüketimini azaltmalıyız.
+Takip notları çözüldü olarak sayılmaz; gerçek sistem performansı simüle edilmedi.
+Devir teslim tamamlandı.
