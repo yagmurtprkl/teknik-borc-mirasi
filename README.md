@@ -2,6 +2,8 @@
 
 *Yazılım Mühendisliği için Yenilik Algoritması — Ruby terminal oyunu.*
 
+Public GitHub deposu: https://github.com/yagmurtprkl/teknik-borc-mirasi
+
 > Önceki geliştiricinin notu: “Ufak bir optimizasyon yaptım. Sorun çıkmaması lazım.”
 
 Eski bir projeyi devralırsın. İlk problemi sen yazarsın; yaptığın iyileştirmenin
@@ -186,6 +188,6 @@ Miras unvanın: Gelecekteki Kendini Düşünen Geliştirici
 - [ ] Canlı ms ölçümünün gerçek API ile doğrulanması (ölçüm kodu ve ödev metnindeki LLM referans notu hazır)
 - [x] other/none, renkli karne, çoklu tur (ağsız CLI testleriyle kontrol edildi)
 - [x] İlk yerel kayıt öncesinde izlenen dosyalarda bilinen anahtar kalıpları tarandı; gerçek anahtar bulunmadı. İlk commit yalnızca bu dosyalardan oluşur. Yayın öncesi yeniden kontrol edilmeli.
-- [ ] Public GitHub repo bağlantısı
+- [x] Public GitHub repo bağlantısı: https://github.com/yagmurtprkl/teknik-borc-mirasi
 
 Teslim: 7 Aralık 2026 Pazartesi 09:00 (Europe/Istanbul).
