@@ -1,7 +1,9 @@
 # Proje kuralları
 
 ## Kapsam
-Ruby 3.4 ile bireysel TRIZ karar oyunu. CLI ve istemci yazıldı; canlı API doğrulaması bekleniyor.
+Ruby 3.4 ile bireysel TRIZ karar oyunu. OpenRouter ücretsiz Decider entegrasyonu,
+5 Aralık 2026'da kullanıcının yerel terminalde tamamladığı iki vakayla doğrulandı.
+Gerçek çalışma kaydı kullanıcının paylaştığı çıktıdır; ajan tarafından tekrar ölçülmüş değildir.
 Oyun adı Teknik Borç Mirası. En fazla üç bağlı vaka; seçilen çözümün yazılmış
 sonucu sonraki vakayı oluşturur. Hikâye kuralları lib/yenilik/legacy.rb dosyasındadır.
 Yalnızca standart kütüphane ve Minitest kullan. Monkey patch ve method_missing yasak.

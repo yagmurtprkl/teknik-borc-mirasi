@@ -20,8 +20,10 @@ Her vakada kullanıcı ve gerçek karar modeli aynı problem, çelişki ve çöz
 değerlendirir. Karar modelinin kararı karneye kadar gizlenir. Hikâye sonraki vakayı oyuncunun
 çözümüne göre belirler; Karar modeliyle uyuşma cezası bundan ayrı hesaplanır.
 
-Durum: **CLI, Decision API istemcisi, çelişki matrisi ve puanlama uygulandı; ağsız testler geçiyor.**
-Canlı API doğrulaması ve teslim kontrolleri bitmedi; henüz teslim edilebilir ödev değildir.
+Durum: **Uygulama hazır; ücretsiz gerçek Decision API ile iki vaka tamamlandı ve
+oyun miras raporuyla kapandı. Ağsız Minitest testleri geçiyor.**
+Canlı çalışma kanıtı, kullanıcının 5 Aralık 2026'da kendi terminalinden paylaştığı
+karne ve kapanış çıktısıdır. API anahtarı paylaşılmadı veya depoya eklenmedi.
 
 ## Ortam
 Ruby 3.4; net/http, uri, json ve minitest. Ek gem gerekmiyor.
@@ -46,7 +48,7 @@ API anahtarı yalnızca `ENV.fetch("OPENROUTER_API_KEY")` üzerinden okunur.
 katman kotası dakikada 20, günde toplam 50 ücretsiz istektir. Üç vakalık bölüm
 9 karar isteği kullanır; kota diğer ücretsiz kullanımla ortaktır. Bakiye yüklemek
 zorunlu değildir. Kota veya erişim hatasında program durur; ücretli model denemez.
-Canlı bağlantı kullanıcı anahtarıyla henüz doğrulanmadı.
+Kullanıcı kendi anahtarıyla bağlantı kontrolünü ve iki vakalık canlı oyunu tamamladı.
 
 ## Çalıştırma ve test
 
@@ -145,11 +147,13 @@ Jev araştırması ödevin ayrı bir şartıdır; uygulamada başka Decision API
 Ücretli model veya ücretli fallback bu uygulamada seçilemez. Sağlayıcının gelecekteki
 ücretsiz erişim koşulları garanti edilemez; değişirse ödeme yapmadan önce kontrol edilir.
 
-## Sıradaki adımlar
-1. OpenRouter anahtarı yalnızca yerel gizli girişte tanımlanır; kart/bakiye gerekmez.
-2. `script/check_api.rb` ile gerçek Choice yanıtı doğrulanır; ardından canlı oyun denenir.
-3. Araştırma, sunumun zaman damgalarıyla birlikte teslim öncesi gözden geçirilir.
-4. Gerçek terminal örneği README'ye eklenir; son kontrollerden sonra public repo teslim edilir.
+## Teslim ve yeniden çalıştırma
+Public GitHub repo bağlantısını dersin ödev teslim alanına gönderin.
+Yeniden çalıştıracak kişi kendi `OPENROUTER_API_KEY` değerini tanımlamalıdır;
+anahtarın repoda bulunmaması ödevin güvenlik şartıdır. `ruby yenilik.rb` bu ortam
+değişkeniyle çalışır; Windows'ta `script/start.ps1` gizli girişi sağlar.
+Oyun en fazla üç vaka sürer. İki vakadan sonra `h` ile çıkmak geçerli bir kapanıştır;
+tamamlanan iki vakanın altı karar isteği ve miras raporu korunur.
 
 Uygulanan problem alanları: gecikme, kaynak tüketimi, inceleme darboğazı,
 bakım/kod tekrarı, güvenilirlik; ayrıca other/none.
@@ -166,7 +170,56 @@ Kendini Düşünen Geliştirici; 4–10 Teknik Borç İz Sürücüsü; 11–30 M
 Çalışıyor. Unvan toplam ceza yerine vaka başına ortalamaya dayanır. Bu model ile uyuşma
 oyunudur; doğru mühendislik çözümünün otomatik değerlendirmesi değildir.
 
-## Test sahnesinden örnek karne
+## Gerçek API ile örnek terminal karnesi
+
+5 Aralık 2026; kullanıcının yerel Windows terminalinden paylaştığı gerçek çıktı.
+Model: `perplexity/pplx-decider-v1.3:free`, OpenRouter Decisions API.
+İlk niyet: “AI ile çok hızlı kod üretiyoruz ama kod incelemeleri yetişmiyor.”
+İlk vakada kod inceleme → kalite kaybı → risk temelli inceleme seçildi.
+İkinci vaka, kritik bir yetki değişikliğinin yanlış risk sınıfına alınmasıydı.
+İlk vakanın ayrıntılı karnesi paylaşılmadığından burada üretilmemiştir.
+
+```text
+KARNE
+Problem | Model: %63.6 Kod inceleme: review darboğazını azaltmak | 2. güçlü: %35.2 Güvenilirlik: hataları ve kesintileri azaltmak
+  Sen: Güvenilirlik: hataları ve kesintileri azaltmak
+  Ceza: 3 | Karar modeli: 746.0 ms
+Çelişki | Model: %89.9 Doğrulama nedeniyle yanıt süresi uzar | 2. güçlü: %7.1 İşletme maliyeti artar
+  Sen: Doğrulama nedeniyle yanıt süresi uzar
+  Ceza: 0 | Karar modeli: 777.4 ms
+Çözüm | Model: %95.3 Kademeli doğrulama — TRIZ 21: atlama; pahalı kontrolü gerektiğinde çalıştır | 2. güçlü: %4.3 Asenkron kuyruk — TRIZ 1: bölme; işleri küçük bağımsız parçalara ayır
+  Sen: Kademeli doğrulama — TRIZ 21: atlama; pahalı kontrolü gerektiğinde çalıştır
+  Ceza: 0 | Karar modeli: 803.0 ms
+Toplam ceza: 3/30 | Rozet: Gelecekteki Kendini Düşünen Geliştirici
+Süreler HTTP gidiş-dönüş ölçümüdür; kullanıcı bekleme süresi dahil değildir.
+LLM kıyası: ödev metnindeki 5.000–11.000 ms referanstır; bu oturumda LLM ölçülmedi.
+
+Mirasınla yüzleşip sonraki vakaya geçmek ister misin? (e/h): h
+
+MİRAS RAPORU
+Tamamlanan vaka: 2/3
+1. Kod inceleme: review darboğazını azaltmak → Risk temelli kademeli inceleme — TRIZ 3: yerel kalite; kritik koda derin inceleme
+   Geride bıraktığın takip notu: Risk sınıflandırmasının kör noktaları
+2. Güvenilirlik: hataları ve kesintileri azaltmak → Kademeli doğrulama — TRIZ 21: atlama; pahalı kontrolü gerektiğinde çalıştır
+   Geride bıraktığın takip notu: Geciken hata tespiti
+Karar modeli ile uyuşma cezası: 3/60 | Vaka ortalaması: 2/30
+Miras unvanın: Gelecekteki Kendini Düşünen Geliştirici
+Sonraki geliştiriciye açık iş: Hızlı kontrolden geçen hatalı değişiklik gece bulundu. Yanıt süresini uzatmadan güvenilirliği artırmalıyız.
+Takip notları çözüldü olarak sayılmaz; gerçek sistem performansı simüle edilmedi.
+Devir teslim tamamlandı.
+```
+
+### Ölçüm notu
+
+İkinci vakanın üç HTTP yanıt süresi 746,0 / 777,4 / 803,0 ms; aritmetik ortalaması
+775,5 ms'dir. Öncesindeki bağımsız bağlantı kontrolünde 858,4 ms gözlendi; bu değer
+vaka ortalamasına katılmadı. Süreler monotonik saatle istekten yanıt gelene kadar
+ölçülür; ağ, TLS ve sağlayıcı süresini kapsar, kullanıcının düşünme süresini kapsamaz.
+Ödev metnindeki generative LLM için 5–11 saniye, yalnızca bağlamsal referanstır.
+Aynı görevde LLM ölçülmediğinden karşılaştırmalı benchmark veya genel hız üstünlüğü
+iddia edilmiyor. Üç isteklik örnekten p95 ya da kalibrasyon başarımı çıkarılamaz.
+
+## Ağsız test sahnesinden ek örnek
 
 Aşağıdaki bölüm `ruby test/preview.rb` ile üretilmiştir; canlı API sonucu değildir.
 Bu sahnede model %80 sınırlı önbellek, %10 kuyruk, %10 other verir; oyuncu kuyruğu
@@ -185,17 +238,17 @@ Miras unvanın: Gelecekteki Kendini Düşünen Geliştirici
 
 Çıktı yukarıda kısaltılmıştır; tam kayıt ornek-terminal.txt dosyasındadır.
 
-## Teslim kontrolü — henüz tamamlanmadı
+## Teslim kontrolü
 - [x] yenilik.rb ve modüler lib/ dosyaları
-- [ ] Gerçek API ile tamamlanan akış
+- [x] Gerçek API ile tamamlanan akış: kullanıcının iki canlı vakası ve normal kapanış
 - [x] Çelişki matrisi ve puanlama için yeşil ağsız Minitest testleri
 - [x] .ruby-version ve AGENTS.md
 - [x] CLAUDE.md, Git'te `120000` modunda AGENTS.md hedefine sembolik bağ olarak kaydedildi. Windows çalışma kopyasında `core.symlinks=false` nedeniyle hedef adını içeren metin olarak görünür; bağlantı destekleyen bir sistemde klonlandığında sembolik bağdır.
 - [x] Araştırmadaki LLM yerine seçim gerekçesi: Workday mühendisi sunumu, birincil kaynak ve zaman damgaları
-- [ ] Gerçek örnek terminal karnesi
-- [ ] Canlı Decider ms ölçümünün gerçek API ile doğrulanması (ölçüm kodu ve ödev metnindeki LLM referans notu hazır)
+- [x] Gerçek örnek terminal karnesi: ikinci vaka ve iki vakalık miras raporu
+- [x] Canlı Decider ms ölçümü ve sınırları açıklanmış LLM referans notu
 - [x] other/none, renkli karne, çoklu tur (ağsız CLI testleriyle kontrol edildi)
-- [x] İlk yerel kayıt öncesinde izlenen dosyalarda bilinen anahtar kalıpları tarandı; gerçek anahtar bulunmadı. İlk commit yalnızca bu dosyalardan oluşur. Yayın öncesi yeniden kontrol edilmeli.
+- [x] Son kontrolde tüm Git geçmişindeki bloblar ve izlenen çalışma dosyaları bilinen gizli anahtar kalıpları için tarandı; eşleşme bulunmadı. Anahtar kullanıcı tarafından gizli yerel girişle kullanıldı.
 - [x] Public GitHub repo bağlantısı: https://github.com/yagmurtprkl/teknik-borc-mirasi
 
 Teslim: 7 Aralık 2026 Pazartesi 09:00 (Europe/Istanbul).
